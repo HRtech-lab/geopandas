@@ -1033,6 +1033,15 @@ def test_unique_has_crs():
     assert t.unique().crs == t.crs
 
 
+
+def test_unique_keeps_missing_geometries():
+    t = from_shapely([shapely.geometry.Point(0, 0), None,
+                      shapely.geometry.Point(0, 0), None])
+    uniques = t.unique()
+    assert len(uniques) == 2
+    assert uniques.isna().sum() == 1
+
+
 @pytest.mark.skipif(HAS_PYPROJ, reason="pyproj installed")
 def test_to_crs_pyproj_error():
     t = T.copy()
